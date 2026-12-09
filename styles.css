@@ -1,0 +1,860 @@
+:root {
+  --canvas: #fdf8f1;
+  --paper: #f3ead7;
+  --foam: #faf6ec;
+  --surface: #fffdf9;
+  --ink: #16140f;
+  --espresso: #3b2a1e;
+  --espresso-muted: #6b5443;
+  --espresso-border: #ead9c4;
+  --footer-muted: #c9b3a0;
+  --pond: #11403c;
+  --pond-deep: #0a2a28;
+  --gold: #e2b422;
+  --quack: #c4472c;
+  --rain: #7a7368;
+  --shell: 80rem;
+  --max: 72rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--canvas);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: "Figtree", system-ui, -apple-system, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 50;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Sticky warm cream header matching live duck.unfluff.org */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(253, 248, 241, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(59, 42, 30, 0.1);
+}
+
+.nav-inner {
+  width: min(100%, var(--shell));
+  min-height: 81px;
+  margin: 0 auto;
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--espresso);
+}
+
+.brand img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand span {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--espresso);
+  text-decoration: none;
+  opacity: 0.72;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+  transition: opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+.nav-links a[aria-current="page"] {
+  opacity: 1;
+  font-weight: 700;
+  border-bottom-color: var(--espresso);
+}
+
+/* Framed main shell on warm cream canvas */
+.page-view {
+  display: none;
+}
+
+.page-view.is-active {
+  display: block;
+}
+
+.shell {
+  width: min(100%, var(--shell));
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 0;
+}
+
+.shell-tight {
+  padding-top: 2.25rem;
+}
+
+.wrap {
+  width: min(100%, var(--max));
+  margin: 0 auto;
+}
+
+/* Home Hero */
+.hero {
+  min-height: min(76vh, 42rem);
+  display: grid;
+  align-content: end;
+  padding: 4rem clamp(1.5rem, 4vw, 3.8rem) 3.6rem;
+  background:
+    radial-gradient(circle at 80% 12%, rgba(226, 180, 34, 0.28), transparent 34%),
+    linear-gradient(180deg, var(--pond) 0%, var(--pond-deep) 100%);
+  color: var(--foam);
+}
+
+.hero-inner {
+  display: grid;
+  gap: 2.4rem;
+  align-items: end;
+}
+
+.hero-eend {
+  width: min(100%, 24rem);
+  justify-self: start;
+  filter: brightness(0) invert(1);
+  opacity: 0.94;
+  margin-bottom: 0.35rem;
+}
+
+.eyebrow {
+  font-family: "Figtree", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 1rem;
+}
+
+.hero h1 {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(3rem, 11vw, 7.6rem);
+  line-height: 0.86;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.4rem;
+}
+
+.lead {
+  max-width: 34rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 0 0 2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  padding: 0.85rem 1.25rem;
+  font-family: "Figtree", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition: transform 0.14s ease, opacity 0.14s ease, background-color 0.14s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--foam);
+  outline: 1px solid rgba(250, 246, 236, 0.48);
+  outline-offset: -1px;
+}
+
+.btn-ghost:hover {
+  background: rgba(250, 246, 236, 0.08);
+}
+
+.btn-pond {
+  background: var(--pond);
+  color: var(--foam);
+}
+
+.btn-pond:hover {
+  background: var(--pond-deep);
+}
+
+/* Marquee Band attached right below Home Hero */
+.band {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 1.05rem 0;
+  overflow: hidden;
+}
+
+.band-track {
+  display: flex;
+  width: max-content;
+  animation: drift 22s linear infinite;
+}
+
+.band-track span {
+  font-family: "Archivo Black", sans-serif;
+  font-size: 0.98rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding-right: 1.2rem;
+}
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-track {
+    animation: none;
+  }
+}
+
+/* Content Sections */
+.section {
+  padding: 4.25rem clamp(1.5rem, 4vw, 3.8rem);
+}
+
+.section-plain {
+  padding: 4.25rem 0;
+}
+
+.section h2,
+.page-hero h1 {
+  font-family: "Archivo Black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  font-size: clamp(2rem, 5.5vw, 4rem);
+  margin: 0 0 1.25rem;
+}
+
+.kicker {
+  color: var(--rain);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.card {
+  padding: 1.75rem;
+  background: var(--foam);
+  border: 1px solid rgba(22, 20, 15, 0.1);
+}
+
+.card h3 {
+  font-family: "Archivo Black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: 1.55rem;
+  line-height: 1.05;
+  margin: 0 0 0.75rem;
+}
+
+.card p {
+  margin: 0 0 0.9rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 0.1rem;
+}
+
+.card-link:hover {
+  color: var(--pond);
+  border-bottom-color: var(--pond);
+}
+
+.card.dark {
+  background: var(--pond-deep);
+  color: var(--foam);
+  border: 0;
+}
+
+.card.dark .kicker {
+  color: var(--gold);
+}
+
+/* Dark Quote Strip */
+.quote-strip {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 4.5rem clamp(1.5rem, 4vw, 3.8rem);
+}
+
+.quote-strip blockquote {
+  width: min(100%, 44rem);
+  margin: 0 auto;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.6rem, 3.8vw, 2.55rem);
+  line-height: 1.22;
+  font-weight: 500;
+}
+
+/* Subpage Hero */
+.page-hero {
+  background:
+    radial-gradient(circle at 86% 14%, rgba(226, 180, 34, 0.2), transparent 36%),
+    linear-gradient(180deg, var(--pond) 0%, var(--pond-deep) 100%);
+  color: var(--foam);
+  padding: 3.6rem clamp(1.5rem, 4vw, 3.8rem) 3.2rem;
+}
+
+.page-hero .lead-sub {
+  max-width: 39rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.18rem, 2vw, 1.38rem);
+  line-height: 1.42;
+  margin: 0;
+}
+
+/* Lied Hero with Single Artwork + Spotify Embed */
+.lied-hero-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.single-cover-card {
+  width: 100%;
+  max-width: 13rem;
+  background: rgba(250, 246, 236, 0.08);
+  border: 1px solid rgba(250, 246, 236, 0.2);
+  padding: 0.55rem;
+}
+
+.single-cover-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.single-cover-caption {
+  font-family: "Figtree", sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(250, 246, 236, 0.78);
+  margin: 0.5rem 0 0;
+  text-align: center;
+}
+
+.spotify-panel {
+  margin-top: 2.2rem;
+  padding: 1.25rem;
+  background: rgba(250, 246, 236, 0.08);
+  border: 1px solid rgba(250, 246, 236, 0.18);
+}
+
+.spotify-embed-wrap {
+  width: 100%;
+  overflow: hidden;
+  background: #121212;
+}
+
+.spotify-embed-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 152px;
+  border: 0;
+}
+
+.spotify-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.spotify-meta-note {
+  font-family: "Figtree", sans-serif;
+  font-size: 0.92rem;
+  color: rgba(250, 246, 236, 0.84);
+  margin: 0;
+}
+
+/* AI Persona Note Card */
+.persona-card {
+  background: var(--foam);
+  border: 1px solid rgba(22, 20, 15, 0.12);
+  border-left: 4px solid var(--pond);
+  padding: 1.6rem 1.75rem;
+  margin-bottom: 2.75rem;
+  max-width: 48rem;
+}
+
+.persona-card h2 {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.65rem;
+}
+
+.persona-card p {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  margin: 0 0 0.7rem;
+}
+
+.persona-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Lyrics */
+.lyrics {
+  display: grid;
+  gap: 2.25rem;
+  max-width: 48rem;
+}
+
+.lyric-block h2 {
+  font-family: "Figtree", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--quack);
+  margin: 0 0 0.75rem;
+}
+
+.lyric-block p {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.48;
+  margin: 0;
+  white-space: pre-line;
+}
+
+.lyric-block.chorus {
+  background: var(--ink);
+  color: var(--gold);
+  padding: 1.75rem;
+}
+
+.lyric-block.chorus h2 {
+  color: var(--paper);
+}
+
+/* Ouders Prose */
+.prose {
+  max-width: 44rem;
+}
+
+.prose p,
+.prose li {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+.prose p {
+  margin: 0 0 1.1rem;
+}
+
+.prose h2 {
+  font-family: "Archivo Black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.55rem, 3.8vw, 2.3rem);
+  line-height: 0.98;
+  margin: 2.4rem 0 0.85rem;
+}
+
+.prose ul {
+  padding-left: 1.35rem;
+  margin: 0 0 1.8rem;
+}
+
+.prose li {
+  margin-bottom: 0.55rem;
+}
+
+/* Shop & Sweaters Side-Project */
+.sweater-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+}
+
+.sweater-card {
+  background: var(--foam);
+  border: 1px solid rgba(22, 20, 15, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.sweater-photo-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  aspect-ratio: 4 / 5;
+}
+
+.sweater-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.sweater-caption {
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sweater-caption strong {
+  font-family: "Archivo Black", sans-serif;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.sweater-caption span.meta-color {
+  font-size: 0.88rem;
+  color: var(--espresso-muted);
+}
+
+.shirts-heading {
+  margin-bottom: 1.25rem;
+}
+
+.shirts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.shirt {
+  min-height: 16rem;
+  display: grid;
+  align-content: space-between;
+  padding: 1.6rem;
+  border: 1px solid rgba(22, 20, 15, 0.1);
+}
+
+.shirt.dark {
+  background: var(--pond-deep);
+  color: var(--foam);
+  border: 0;
+}
+
+.shirt.gold {
+  background: var(--gold);
+  color: var(--ink);
+  border: 0;
+}
+
+.shirt.quack {
+  background: var(--quack);
+  color: var(--foam);
+  border: 0;
+}
+
+.shirt p {
+  font-family: "Archivo Black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  line-height: 0.96;
+  margin: 0;
+}
+
+.soon {
+  display: inline-block;
+  width: max-content;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: "Figtree", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+}
+
+.shirt.gold .soon {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.sideproject-note {
+  margin-top: 2.25rem;
+  padding: 1.65rem 1.8rem;
+  background: var(--foam);
+  border: 1px solid rgba(22, 20, 15, 0.12);
+  max-width: 46rem;
+}
+
+.sideproject-note p {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  margin: 0 0 1.25rem;
+}
+
+/* Espresso Footer matching live duck.unfluff.org */
+.site-footer {
+  margin-top: 3rem;
+  background: var(--espresso);
+  color: var(--canvas);
+  padding: 3rem 1.5rem 2.25rem;
+}
+
+.footer-inner {
+  width: min(100%, var(--shell));
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding-bottom: 1.75rem;
+}
+
+.footer-brand strong {
+  display: block;
+  font-family: "Archivo Black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.footer-brand p {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 0.96rem;
+  color: var(--footer-muted);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-nav a {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 0.95rem;
+  color: var(--canvas);
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+.footer-nav a:hover {
+  opacity: 1;
+  color: var(--gold);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(253, 248, 241, 0.14);
+  padding-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--footer-muted);
+}
+
+.footer-bottom a {
+  color: var(--footer-muted);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201, 179, 160, 0.35);
+}
+
+.footer-bottom a:hover {
+  color: var(--canvas);
+  border-bottom-color: var(--canvas);
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 720px) {
+  .sweater-gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lied-hero-top {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 800px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .shirts {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero-inner {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+
+  .hero-eend {
+    justify-self: end;
+    width: min(100%, 28rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-inner {
+    padding: 0.75rem 1rem;
+    min-height: 68px;
+  }
+
+  .brand img {
+    height: 32px;
+  }
+
+  .shell {
+    padding: 1.25rem 0.9rem 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 2.75rem 1.25rem 2.5rem;
+  }
+
+  .page-hero {
+    padding: 2.6rem 1.25rem 2.25rem;
+  }
+
+  .section-plain {
+    padding: 3rem 0;
+  }
+
+  .quote-strip {
+    padding: 3rem 1.25rem;
+  }
+}
